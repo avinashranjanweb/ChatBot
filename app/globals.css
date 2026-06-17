@@ -10,4 +10,57 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Custom z-index */
+  --z-999: 999;
+  --z-1000: 1000;
+
+  /* Custom colors */
+  --color-clr: #0d63b0;
+  --color-primary-blue-border: #b3d4f5;
+  --color-theme-neutral-600: #4b5563;
+
+  /* Custom font sizes */
+  --text-theme-xs: 0.75rem;
+  --text-theme-sm: 0.8125rem;
+  --text-theme-xl: 0.875rem;
+}
+
+@layer utilities {
+  /* Hide scrollbar cross-browser */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Active link color */
+  .text-clr {
+    color: var(--color-clr);
+    background-color: #eff6ff;
+  }
+
+  /* Sidebar-aware header offsets */
+  .header-expanded {
+    padding-left: 15rem; /* 240px = w-60 */
+  }
+  .header-collapsed {
+    padding-left: 5rem; /* 80px = w-20 */
+  }
+}
+
+/* Prevent body scroll when mobile sidebar is open */
+body.sidebar-mobile-open {
+  overflow: hidden;
+}
+
+/* Sidebar tooltip — animation owns the transform so no Tailwind class conflicts */
+@keyframes sidebarTooltipIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(-6px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+.sidebar-tooltip {
+  animation: sidebarTooltipIn 0.14s ease-out both;
 }

@@ -1,12 +1,5 @@
-import Image from "next/image";
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: "Dashboard",
-};
-
-
-export default function Home() {
-  return (
-    <h3>Main layout</h3>
-  );
+export default function RootPage() {
+    redirect('/dashboard');
 }

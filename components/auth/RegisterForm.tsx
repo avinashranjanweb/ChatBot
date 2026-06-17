@@ -179,8 +179,8 @@ const RegisterForm: React.FC = () => {
                                             tabIndex={-1}
                                         >
                                             {isVisible
-                                                ? <IconEyeOff size={16} stroke={2} />
-                                                : <IconEye size={16} stroke={2} />
+                                                ? <IconEye size={16} stroke={2} />
+                                                : <IconEyeOff size={16} stroke={2} />
                                             }
                                         </button>
                                     )}

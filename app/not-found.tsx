@@ -1,9 +1,25 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { IconError404, IconArrowLeft, IconHome } from '@tabler/icons-react';
+import { IconError404, IconHome } from '@tabler/icons-react';
 
 const NotFound = () => {
+    useEffect(() => {
+        // When the browser Back button is pressed from this 404 page,
+        // Next.js App Router starts a client-side transition back to the
+        // previous route but gets stuck in a pending state because the
+        // router cache was invalidated by the 404 response. Intercepting
+        // `popstate` and doing a hard navigation bypasses the stuck
+        // transition and loads the previous route cleanly.
+        const handlePopState = () => {
+            window.location.replace(
+                window.location.pathname + window.location.search
+            );
+        };
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
@@ -28,7 +44,6 @@ const NotFound = () => {
                         <IconHome size={16} stroke={2} />
                         Go home
                     </Link>
-
                 </div>
             </div>
         </div>

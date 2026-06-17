@@ -82,7 +82,7 @@ const LoginForm: React.FC = () => {
         }
 
         setLoading(false);
-        router.push('/');
+        router.push('/dashboard');
     };
 
     return (
@@ -163,7 +163,7 @@ const LoginForm: React.FC = () => {
                                 className="absolute inset-y-0 right-3 flex items-center text-gray-400 cursor-pointer hover:text-gray-600"
                                 tabIndex={-1}
                             >
-                                {showPassword ? <IconEyeOff size={16} stroke={2} /> : <IconEye size={16} stroke={2} />}
+                                {showPassword ? <IconEye size={16} stroke={2} /> : <IconEyeOff size={16} stroke={2} />}
                             </button>
                         </div>
                         {errors.password && (
